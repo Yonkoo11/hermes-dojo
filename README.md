@@ -60,11 +60,11 @@ python3 demo.py --reset
 
 | Command | What it does |
 |---------|-------------|
-| `/dojo analyze` | Analyze recent sessions for failures |
-| `/dojo improve` | Fix weakest skills + run self-evolution |
-| `/dojo report` | Generate improvement report |
-| `/dojo history` | Show learning curve over time |
-| `/dojo auto` | Set up overnight cron (analyze + improve + report) |
+| `/hermes-dojo analyze` | Analyze recent sessions for failures |
+| `/hermes-dojo improve` | Fix weakest skills + run self-evolution |
+| `/hermes-dojo report` | Generate improvement report |
+| `/hermes-dojo history` | Show learning curve over time |
+| `/hermes-dojo auto` | Set up overnight cron (analyze + improve + report) |
 
 ## Architecture
 

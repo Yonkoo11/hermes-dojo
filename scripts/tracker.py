@@ -79,7 +79,7 @@ def print_history():
     history = load_metrics()
 
     if not history:
-        print("No metrics history yet. Run '/dojo analyze' first.")
+        print("No metrics history yet. Run '/hermes-dojo analyze' first.")
         return
 
     print("=" * 60)

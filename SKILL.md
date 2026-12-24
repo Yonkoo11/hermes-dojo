@@ -4,7 +4,7 @@ description: >
   Continuous self-improvement system for Hermes Agent. Analyzes your past sessions
   to find recurring failures and skill gaps, then automatically creates or patches
   skills and runs self-evolution to fix them. Set it to run overnight and wake up
-  to a better agent. Use /dojo to start.
+  to a better agent. Use /hermes-dojo to start.
 version: 1.0.0
 license: MIT
 metadata:
@@ -26,12 +26,12 @@ The core loop: **measure → identify weakness → fix → evolve → verify →
 
 ## Commands
 
-- `/dojo` or `/dojo analyze` — Analyze recent sessions for failure patterns
-- `/dojo improve` — Fix the top weaknesses (patch skills + run self-evolution)
-- `/dojo report` — Show current performance metrics and improvement history
-- `/dojo history` — Show learning curve over time
-- `/dojo auto` — Set up overnight cron: analyze + improve + report at 6am
-- `/dojo status` — Quick summary of agent health
+- `/hermes-dojo` or `/hermes-dojo analyze` — Analyze recent sessions for failure patterns
+- `/hermes-dojo improve` — Fix the top weaknesses (patch skills + run self-evolution)
+- `/hermes-dojo report` — Show current performance metrics and improvement history
+- `/hermes-dojo history` — Show learning curve over time
+- `/hermes-dojo auto` — Set up overnight cron: analyze + improve + report at 6am
+- `/hermes-dojo status` — Quick summary of agent health
 
 ## Workflow
 
@@ -126,10 +126,10 @@ Run `python3 ~/.hermes/skills/hermes-dojo/scripts/tracker.py history` to show th
 
 ## Setting Up Overnight Cron
 
-When the user says `/dojo auto`:
+When the user says `/hermes-dojo auto`:
 
 Set up a cron job that runs at 6:00 AM daily:
-"Run /dojo analyze, then /dojo improve on the top 3 weaknesses, then send the report to my home channel."
+"Run /hermes-dojo analyze, then /hermes-dojo improve on the top 3 weaknesses, then send the report to my home channel."
 
 This makes the agent literally improve while you sleep.
 
