@@ -30,10 +30,10 @@ SCENARIOS = [
         "messages": [
             {"role": "user", "content": "Can you parse this CSV file at ~/data/sales.csv and give me a summary?"},
             {"role": "assistant", "content": None, "tool_calls": [{"name": "terminal_run", "arguments": {"command": "cat ~/data/sales.csv"}}]},
-            {"role": "tool", "tool_name": "terminal_run", "content": "Error: No such file or directory: /Users/user/data/sales.csv"},
+            {"role": "tool", "tool_name": "terminal_run", "content": "Error: No such file or directory: ~/data/sales.csv"},
             {"role": "assistant", "content": "The file doesn't exist. Let me check the directory..."},
             {"role": "assistant", "content": None, "tool_calls": [{"name": "terminal_run", "arguments": {"command": "ls ~/data/"}}]},
-            {"role": "tool", "tool_name": "terminal_run", "content": "Error: No such file or directory: /Users/user/data/"},
+            {"role": "tool", "tool_name": "terminal_run", "content": "Error: No such file or directory: ~/data/"},
             {"role": "user", "content": "No, I meant ~/Documents/data/sales.csv"},
             {"role": "assistant", "content": None, "tool_calls": [{"name": "terminal_run", "arguments": {"command": "cat ~/Documents/data/sales.csv"}}]},
             {"role": "tool", "tool_name": "terminal_run", "content": "name,amount,date\nWidget A,150,2026-01-15\nWidget B,230,2026-01-16\nWidget C,89,2026-01-17"},
