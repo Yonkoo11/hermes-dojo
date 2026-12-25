@@ -139,6 +139,10 @@ def run_demo(reset: bool = False, telegram: bool = False):
     print("\n  [1/6] Analyzing recent sessions...")
     time.sleep(0.5)
     data = analyze_sessions()
+    if "error" in data or not data.get("sessions_analyzed"):
+        print(f"        → {data.get('error') or data.get('message')}")
+        print("        → Nothing to analyze yet. Run with --reset to load demo sessions.")
+        sys.exit(1)
     print(f"        → {data['sessions_analyzed']} sessions, "
           f"{data['total_tool_calls']} tool calls, "
           f"{data['overall_success_rate']:.1f}% success rate")

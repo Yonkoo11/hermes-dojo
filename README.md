@@ -2,9 +2,16 @@
 
 ![demo](https://img.shields.io/badge/demo_run-28_sessions%2C_7_skills_created-c9a227)
 ![storage](https://img.shields.io/badge/storage_layout-checked_on_Hermes_v1.1.1-121212)
+[![tests](https://github.com/Yonkoo11/hermes-dojo/actions/workflows/tests.yml/badge.svg)](https://github.com/Yonkoo11/hermes-dojo/actions/workflows/tests.yml)
 ![license](https://img.shields.io/badge/license-MIT-121212)
 
 **Your agent, getting better while you sleep.**
+
+<img src="assets/readme/hero.png" width="100%" alt="The Hermes Dojo landing page: headline, and a terminal showing the bundled demo run">
+
+| The loop: monitor, analyze, fix, evolve, report | The bundled demo's curve. Scripted, not a live agent |
+|---|---|
+| <img src="assets/readme/loop.png" width="100%" alt="Five steps of the feedback loop and a without/with comparison"> | <img src="assets/readme/results.png" width="100%" alt="Bars from 34.2% on day 1 to 57.1% on day 5, labelled scripted 5-day demo"> |
 
 Hermes Dojo is a self-improvement system for [Hermes Agent](https://github.com/NousResearch/hermes-agent) that watches how your agent performs, finds its weakest skills, fixes them with self-evolution, and shows you the results.
 
@@ -106,6 +113,9 @@ hermes-dojo/
 │   ├── tracker.py        # Stores/retrieves learning curve data
 │   ├── seed_demo_data.py # Demo data generator
 │   └── demo.py           # Full pipeline demo runner
+├── tests/                # 5 checks, standard library only
+├── tools/
+│   └── readme-images.cjs # Rebuilds the README pictures from the landing page
 ├── references/
 │   └── failure_patterns.md
 └── data/
@@ -133,18 +143,27 @@ hermes-dojo/
 
 Nous Research Hermes Agent Hackathon (March 2026)
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests   # → Ran 5 tests ... OK
+```
+
+Each test runs the real scripts in a throwaway folder. One of them builds the `sessions` and
+`messages` tables exactly as Hermes v1.1.1 creates them and checks Dojo still reads them.
+
 ## What's real, and what we deliberately did not claim
 
 | Capability | Status |
 |---|---|
 | **Pipeline on generated data** | Real. The run above: 28 sessions, 70 tool calls, 7 skills written, about 3 seconds. |
 | **Reads today's Hermes session storage** | Checked. Same run against the `sessions` and `messages` tables from Hermes v1.1.1 (67 and 30 columns) with generated rows: passes. |
-| **`/hermes-dojo` command** | Real. Hermes names the command after the skill. `/dojo` never existed (fixed in the docs, issue #6). |
-| The 34.2% → 57.1% curve | Generated demo data (`demo.py --multi-day` simulates it). It is not a measurement of a real agent improving. |
+| **`/hermes-dojo` command** | Real. Hermes names the command after the skill. The shorter form the docs used to show never existed (fixed, issue #6). |
+| The 34.2% → 57.1% curve | Scripted. Days 1 to 4 are fixed numbers the demo writes; day 5 is the analysis of generated sessions. It is not a measurement of a real agent improving. |
 | Accuracy on real sessions | Not measured. One class of false-positive recommendation was fixed in #3; others may remain. |
 | Self-evolution (GEPA) step | Not exercised by the demo (it runs with evolution off). Needs the separate self-evolution repo and an OpenRouter key. Not re-run since March 2026. |
 | Telegram report, overnight cron | The report is formatted for Telegram; sending and scheduling are done by Hermes. Not re-tested since March 2026. |
-| Automated tests | None in this repository. |
+| Automated tests | 5, run by GitHub on Python 3.10 and 3.13. They cover the pipeline on generated data, the storage layout, the command name and demo-data cleanup. They do not judge skill quality. |
 
 ## Contributing
 

@@ -452,7 +452,7 @@ footer{
         <div class="term-title">hermes-dojo</div>
       </div>
       <div class="term-body" id="term-output">
-        <span class="line"><span class="prompt">$</span> <span class="cmd">python3 demo.py --reset --multi-day</span></span>
+        <span class="line"><span class="prompt">$</span> <span class="cmd">python3 scripts/demo.py --reset --multi-day</span></span>
         <span class="line muted">Seeding 7 days of session data...</span>
         <span class="line">&nbsp;</span>
         <span class="line accent">Day 1: Analyzing 12 sessions...</span>
@@ -530,14 +530,14 @@ footer{
 <section class="section">
   <div class="wrap">
     <div class="results reveal" id="results">
-      <div class="section-label">5-day test run</div>
-      <div class="results-title"><strong>+22.9%</strong> success rate, zero human input</div>
-      <div class="results-sub">5-day test run on real failure patterns. Zero human intervention.</div>
+      <div class="section-label">Scripted 5-day demo</div>
+      <div class="results-title"><strong>+22.9%</strong> success rate in the bundled demo</div>
+      <div class="results-sub">Demo data, not a live agent: days 1 to 4 are scripted, day 5 is analysed from generated sessions. Nobody has measured it on real sessions yet.</div>
       <div class="results-bars">
         <div class="bar-row"><span class="bar-label">Day 1</span><span class="bar-pct">34.2%</span><div class="bar-track"><div class="bar-fill" data-width="60"></div></div></div>
-        <div class="bar-row"><span class="bar-label">Day 2</span><span class="bar-pct">38.7%</span><div class="bar-track"><div class="bar-fill" data-width="68"></div></div></div>
-        <div class="bar-row"><span class="bar-label">Day 3</span><span class="bar-pct">45.1%</span><div class="bar-track"><div class="bar-fill" data-width="79"></div></div></div>
-        <div class="bar-row"><span class="bar-label">Day 4</span><span class="bar-pct">51.4%</span><div class="bar-track"><div class="bar-fill" data-width="90"></div></div></div>
+        <div class="bar-row"><span class="bar-label">Day 2</span><span class="bar-pct">41.7%</span><div class="bar-track"><div class="bar-fill" data-width="73"></div></div></div>
+        <div class="bar-row"><span class="bar-label">Day 3</span><span class="bar-pct">47.3%</span><div class="bar-track"><div class="bar-fill" data-width="83"></div></div></div>
+        <div class="bar-row"><span class="bar-label">Day 4</span><span class="bar-pct">53.2%</span><div class="bar-track"><div class="bar-fill" data-width="93"></div></div></div>
         <div class="bar-row"><span class="bar-label">Day 5</span><span class="bar-pct">57.1%</span><div class="bar-track"><div class="bar-fill" data-width="100"></div></div></div>
       </div>
       <div class="trend-line">Trend: 34.2% &rarr; <strong>57.1%</strong> &nbsp; Sparkline: [▁▂▄▆█]</div>
@@ -585,11 +585,11 @@ footer{
         </div>
         <div class="term-body">
           <span class="line"><span class="prompt">$</span> <span class="cmd">git clone https://github.com/Yonkoo11/hermes-dojo.git</span></span>
-          <span class="line"><span class="prompt">$</span> <span class="cmd">cd hermes-dojo && ./install.sh</span></span>
-          <span class="line"><span class="prompt">$</span> <span class="cmd">python3 demo.py --reset --multi-day</span></span>
+          <span class="line"><span class="prompt">$</span> <span class="cmd">cd hermes-dojo &amp;&amp; export HERMES_HOME="$(mktemp -d)"</span></span>
+          <span class="line"><span class="prompt">$</span> <span class="cmd">python3 scripts/demo.py --reset --multi-day</span></span>
         </div>
       </div>
-      <div class="install-note">Requires Python 3.10+ and <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> v0.2.0+</div>
+      <div class="install-note">The demo runs in a throwaway folder and needs only Python 3.10+. To add Dojo to your own <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, run <code>./install.sh</code> instead of the second line, then use <code>/hermes-dojo</code>.</div>
     </div>
   </div>
 </section>
