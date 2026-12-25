@@ -76,7 +76,7 @@ export HERMES_HOME="$(mktemp -d)"            # throwaway folder, your real agent
 python3 scripts/seed_demo_data.py --days 7   # → Seeded 28 sessions with 223 messages over 7 days.
 python3 scripts/monitor.py                   # → Sessions analyzed: 28, Total tool calls: 70, Overall success: 57.1%
 python3 scripts/demo.py                      # → 7 new skills to create ... Dojo cycle complete. 7 improvements applied.
-ls "$HERMES_HOME/skills"                     # → api-integration csv-parsing deployment execute-code json-formatting terminal-run web-extract
+ls "$HERMES_HOME/skills"                     # → the 7 new skills, plus hermes-dojo (its own metrics folder)
 ```
 
 This proves the pipeline runs end to end (read sessions, rank failures, write skills, report)
